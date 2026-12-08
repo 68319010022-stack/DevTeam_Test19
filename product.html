@@ -1,76 +1,318 @@
-ไฟล์ products.html
-
 
 <!DOCTYPE html>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <title>สินค้าทั้งหมด - ร้านขายอุปกรณ์ไอทีอย่างง่าย</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สินค้าทั้งหมด - IT Simple Shop</title>
+
+    <style>
+        /* ตั้งค่าพื้นฐาน */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f6fc;
+            color: #444;
+            line-height: 1.7;
+        }
+
+        /* ส่วนหัวเว็บไซต์ */
+        header {
+            background: linear-gradient(120deg, #1976d2, #42a5f5);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        nav {
+            border-bottom: 1px solid rgba(255,255,255,0.7);
+            padding: 15px 0 18px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #dceeff;
+            text-decoration: underline;
+        }
+
+        /* กล่องเนื้อหาหลัก */
+        .container {
+            max-width: 1000px;
+            width: 90%;
+            margin: 35px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .container > h2 {
+            color: #2266a5;
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .intro {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        /* หัวข้อสินค้า */
+        .section-title {
+            color: #2878c8;
+            border-left: 4px solid #42a5f5;
+            padding-left: 12px;
+            margin-bottom: 18px;
+            font-size: 20px;
+        }
+
+        /* จัดเรียงสินค้า */
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        /* การ์ดสินค้า */
+        .product-card {
+            background: #f5f9fd;
+            border: 1px solid #dce7f1;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #80bfff;
+        }
+
+        /* รูปภาพสินค้า */
+        .product-image {
+            background-color: #eaf4ff;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+        }
+
+        /* รายละเอียดสินค้า */
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-code {
+            display: inline-block;
+            background: #e1efff;
+            color: #2878c8;
+            font-size: 12px;
+            padding: 3px 12px;
+            border-radius: 20px;
+        }
+
+        .product-info h3 {
+            color: #2266a5;
+            font-size: 17px;
+            margin: 10px 0;
+        }
+
+        .detail {
+            color: #777;
+            font-size: 14px;
+            min-height: 50px;
+            margin-bottom: 15px;
+        }
+
+        /* ราคาและปุ่ม */
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e1e8ef;
+            padding-top: 15px;
+            gap: 10px;
+        }
+
+        .price {
+            color: #e67e22;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            background-color: #1976d2;
+            color: white;
+            text-decoration: none;
+            padding: 7px 16px;
+            border-radius: 25px;
+            font-size: 13px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .buy-btn:hover {
+            background-color: #125a9e;
+        }
+
+        /* ส่วนท้ายเว็บไซต์ */
+        footer {
+            background: linear-gradient(120deg, #1976d2, #42a5f5);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+            margin-top: 35px;
+        }
+
+        /* รองรับหน้าจอมือถือ */
+        @media (max-width: 650px) {
+            header h1 {
+                font-size: 25px;
+            }
+
+            nav a {
+                display: inline-block;
+                padding: 5px;
+                font-size: 13px;
+            }
+
+            .container {
+                padding: 20px;
+            }
+
+            .product-list {
+                grid-template-columns: 1fr;
+            }
+
+            .product-bottom {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <header>
         <h1>ร้าน IT Simple Shop</h1>
+        <p>แหล่งรวมอุปกรณ์ไอทีราคาประหยัด สำหรับการเรียนรู้</p>
+
         <nav>
             <a href="index.html">หน้าแรก</a> |
             <a href="products.html">สินค้าทั้งหมด</a> |
             <a href="register.html">สมัครสมาชิก</a> |
             <a href="contact.html">ติดต่อเรา</a>
         </nav>
-        <hr>
     </header>
 
-    <main>
+    <main class="container">
+
         <h2>รายการสินค้าทั้งหมด</h2>
-        
-        <table border="1" cellpadding="10" cellspacing="0">
-            <thead>
-                <tr>
-                    <th>รหัสสินค้า</th>
-                    <th>รูปภาพตัวอย่าง</th>
-                    <th>ชื่อสินค้าและรายละเอียด</th>
-                    <th>ราคา (บาท)</th>
-                    <th>การดำเนินการ</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>P001</td>
-                    <td><img src="https://via.placeholder.com/100" alt="รูปเมาส์ไร้สาย"></td>
-                    <td>
-                        <strong>เมาส์ไร้สาย (Wireless Mouse)</strong><br>
-                        เชื่อมต่อผ่าน USB 2.4GHz ปรับความเร็วได้ 3 ระดับ
-                    </td>
-                    <td>350</td>
-                    <td><a href="order.html">สั่งซื้อสินค้านี้</a></td>
-                </tr>
-                <tr>
-                    <td>P002</td>
-                    <td><img src="https://via.placeholder.com/100" alt="รูปคีย์บอร์ด"></td>
-                    <td>
-                        <strong>คีย์บอร์ดมีสาย (Mechanical Keyboard)</strong><br>
-                        ปุ่มกด Blue Switch มีไฟ LED สีขาว
-                    </td>
-                    <td>1,200</td>
-                    <td><a href="order.html">สั่งซื้อสินค้านี้</a></td>
-                </tr>
-                <tr>
-                    <td>P003</td>
-                    <td><img src="https://via.placeholder.com/100" alt="รูปหูฟัง"></td>
-                    <td>
-                        <strong>หูฟังครอบหู (Headset)</strong><br>
-                        มีไมโครโฟนในตัว สายยาว 2 เมตร
-                    </td>
-                    <td>590</td>
-                    <td><a href="order.html">สั่งซื้อสินค้านี้</a></td>
-                </tr>
-            </tbody>
-        </table>
+        <p class="intro">
+            เลือกชมสินค้าอุปกรณ์ IT คุณภาพดี ในราคาที่คุ้มค่า
+        </p>
+
+        <h3 class="section-title">สินค้าแนะนำประจำสัปดาห์</h3>
+
+        <div class="product-list">
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://placehold.co/300x200/eaf4ff/2878c8?text=Wireless+Mouse"
+                         alt="เมาส์ไร้สาย">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-code">รหัสสินค้า P001</span>
+                    <h3>เมาส์ไร้สาย (Wireless Mouse)</h3>
+                    <p class="detail">
+                        เชื่อมต่อผ่าน USB 2.4GHz
+                        ปรับความเร็วได้ 3 ระดับ
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">350 บาท</span>
+                        <a href="order.html" class="buy-btn">สั่งซื้อสินค้า</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://placehold.co/300x200/eaf4ff/2878c8?text=Keyboard"
+                         alt="คีย์บอร์ด">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-code">รหัสสินค้า P002</span>
+                    <h3>คีย์บอร์ดมีสาย (Mechanical Keyboard)</h3>
+                    <p class="detail">
+                        ปุ่มกด Blue Switch
+                        มีไฟ LED สีขาว
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">1,200 บาท</span>
+                        <a href="order.html" class="buy-btn">สั่งซื้อสินค้า</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://placehold.co/300x200/eaf4ff/2878c8?text=Headset"
+                         alt="หูฟัง">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-code">รหัสสินค้า P003</span>
+                    <h3>หูฟังครอบหู (Headset)</h3>
+                    <p class="detail">
+                        มีไมโครโฟนในตัว
+                        สายยาว 2 เมตร
+                    </p>
+
+                    <div class="product-bottom">
+                        <span class="price">590 บาท</span>
+                        <a href="order.html" class="buy-btn">สั่งซื้อสินค้า</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </main>
 
     <footer>
-        <hr>
-        <p>&copy; 2026 ร้าน IT Simple Shop - ตัวอย่างการเรียนรู้ HTML</p>
+        <p>© 2026 ร้าน IT Simple Shop - ตัวอย่างการเรียนรู้ HTML</p>
     </footer>
 
 </body>
