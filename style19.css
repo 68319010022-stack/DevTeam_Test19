@@ -181,3 +181,95 @@ footer p {
         grid-template-columns: 1fr;
     }
 }
+
+/* ===== หน้าสมัครสมาชิก ===== */
+
+.register-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+.register-form p {
+    margin-bottom: 0;
+}
+
+.register-form label {
+    display: block;
+    color: #1565c0;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.register-form input,
+.register-form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbdbea;
+    border-radius: 10px;
+    background: #f8fbff;
+    font-family: "Tahoma", sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.register-form input:focus,
+.register-form textarea:focus {
+    border-color: #2196f3;
+    background: white;
+    box-shadow: 0 0 8px rgba(33, 150, 243, 0.2);
+}
+
+.register-form textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.register-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.register-buttons button {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-family: "Tahoma", sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-buttons button[type="submit"] {
+    background: linear-gradient(135deg, #1976d2, #42a5f5);
+    color: white;
+}
+
+.register-buttons button[type="reset"] {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.register-buttons button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(21, 101, 192, 0.15);
+}
+
+@media (max-width: 600px) {
+    .register-form {
+        gap: 14px;
+    }
+
+    .register-buttons {
+        flex-direction: column;
+    }
+
+    .register-buttons button {
+        width: 100%;
+    }
+}
