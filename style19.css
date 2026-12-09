@@ -1,5 +1,10 @@
 
-/* กำหนดรูปแบบพื้นฐานของเว็บไซต์ */
+/* =====================================
+   IT SIMPLE SHOP - MAIN STYLE
+   ใช้ตกแต่งทุกหน้าในเว็บไซต์
+   ===================================== */
+
+/* 1. ตั้งค่าพื้นฐาน */
 * {
     margin: 0;
     padding: 0;
@@ -7,33 +12,31 @@
 }
 
 body {
-    font-family: "Tahoma", sans-serif;
+    font-family: Tahoma, sans-serif;
     background: #f1f6fc;
     color: #333;
     line-height: 1.7;
 }
 
-/* ส่วนหัวเว็บไซต์ */
+/* 2. ส่วนหัวเว็บไซต์ */
 header {
     background: linear-gradient(135deg, #1565c0, #42a5f5);
     color: white;
     text-align: center;
-    padding: 35px 20px;
+    padding: 30px 20px;
 }
 
 header h1 {
-    font-size: 36px;
-    margin-bottom: 8px;
-    letter-spacing: 1px;
+    font-size: 34px;
+    margin-bottom: 15px;
 }
 
 header p {
-    font-size: 16px;
-    margin-bottom: 25px;
     color: #e3f2fd;
+    margin-bottom: 20px;
 }
 
-/* เมนูนำทาง */
+/* 3. เมนูนำทาง */
 nav {
     margin-top: 15px;
 }
@@ -42,11 +45,11 @@ nav a {
     display: inline-block;
     color: white;
     text-decoration: none;
-    padding: 10px 20px;
-    margin: 5px;
+    padding: 10px 18px;
+    margin: 4px;
     border-radius: 25px;
-    transition: 0.3s;
     font-weight: bold;
+    transition: 0.3s;
 }
 
 nav a:hover {
@@ -55,52 +58,54 @@ nav a:hover {
     transform: translateY(-3px);
 }
 
-/* เส้นคั่น */
+/* 4. เส้นคั่น */
 hr {
     border: none;
     height: 1px;
     background: #d6e4f0;
 }
 
-/* เนื้อหาหลัก */
+/* 5. เนื้อหาหลักทุกหน้า */
 main {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 40px auto;
     padding: 35px;
     background: white;
     border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
 }
 
 main h2 {
     color: #1565c0;
     font-size: 28px;
     margin-bottom: 15px;
-}
-
-main p {
-    font-size: 16px;
-    margin-bottom: 25px;
-    color: #555;
+    border-left: 5px solid #42a5f5;
+    padding-left: 12px;
 }
 
 main h3 {
     color: #1976d2;
     font-size: 22px;
     margin: 25px 0 15px;
-    border-left: 5px solid #42a5f5;
-    padding-left: 12px;
 }
 
-/* รายการสินค้า */
-ul {
+main p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* =====================================
+   6. หน้าแรก INDEX.HTML
+   ===================================== */
+
+main ul {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
     gap: 20px;
 }
 
-ul li {
+main ul li {
     background: #f5f9ff;
     padding: 25px;
     border-radius: 12px;
@@ -108,37 +113,199 @@ ul li {
     transition: 0.3s;
 }
 
-ul li:hover {
+main ul li:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 18px rgba(21, 101, 192, 0.12);
-    border-color: #64b5f6;
+    box-shadow: 0 8px 18px rgba(21,101,192,0.12);
 }
 
-ul li strong {
+main ul li strong {
     display: block;
     color: #1565c0;
     font-size: 18px;
     margin-bottom: 8px;
 }
 
-/* ลิงก์รายละเอียดสินค้า */
-ul li a {
+main ul li a {
     display: inline-block;
     margin-top: 12px;
-    color: white;
     background: #1976d2;
+    color: white;
     text-decoration: none;
     padding: 8px 18px;
     border-radius: 20px;
-    font-size: 14px;
     transition: 0.3s;
 }
 
-ul li a:hover {
+main ul li a:hover {
     background: #0d47a1;
 }
 
-/* ส่วนท้ายเว็บไซต์ */
+/* =====================================
+   7. หน้าสินค้า PRODUCTS.HTML
+   ===================================== */
+
+main table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    background: white;
+}
+
+main table thead {
+    background: linear-gradient(135deg, #1976d2, #42a5f5);
+    color: white;
+}
+
+main table th {
+    padding: 16px 12px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+main table td {
+    padding: 15px 12px;
+    border-bottom: 1px solid #e3edf7;
+    font-size: 14px;
+}
+
+main table tbody tr:nth-child(even) {
+    background: #f5f9ff;
+}
+
+main table tbody tr:hover {
+    background: #e3f2fd;
+}
+
+main table td img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    padding: 5px;
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e0eaf5;
+}
+
+main table td strong {
+    color: #1565c0;
+    font-size: 16px;
+}
+
+main table td:nth-child(4) {
+    color: #e65100;
+    font-size: 18px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+main table td a {
+    display: inline-block;
+    background: #1976d2;
+    color: white;
+    text-decoration: none;
+    padding: 9px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+main table td a:hover {
+    background: #0d47a1;
+    transform: scale(1.05);
+}
+
+/* =====================================
+   8. หน้าสมัครสมาชิก REGISTER.HTML
+   ===================================== */
+
+main:has(form) {
+    max-width: 700px;
+}
+
+main form {
+    width: 100%;
+}
+
+main form p {
+    margin-bottom: 20px;
+}
+
+main form label {
+    display: block;
+    color: #24527a;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+main form input,
+main form textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbdbea;
+    border-radius: 10px;
+    font-family: Tahoma, sans-serif;
+    font-size: 15px;
+    background: #f8fbff;
+    outline: none;
+    transition: 0.3s;
+}
+
+main form input:focus,
+main form textarea:focus {
+    border-color: #2196f3;
+    background: white;
+    box-shadow: 0 0 8px rgba(33,150,243,0.2);
+}
+
+main form textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+main form button {
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-right: 8px;
+}
+
+/* ปุ่มสมัครสมาชิก */
+main form button[type="submit"] {
+    background: linear-gradient(135deg, #1976d2, #42a5f5);
+    color: white;
+}
+
+main form button[type="submit"]:hover {
+    background: #0d47a1;
+    transform: translateY(-3px);
+}
+
+/* ปุ่มล้างข้อมูล */
+main form button[type="reset"] {
+    background: #e8eef5;
+    color: #455a64;
+}
+
+main form button[type="reset"]:hover {
+    background: #cfd8e3;
+    transform: translateY(-3px);
+}
+
+/* จัดปุ่มให้อยู่ตรงกลาง */
+main form p:last-child {
+    text-align: center;
+    margin-top: 25px;
+}
+
+/* =====================================
+   9. ส่วนท้ายเว็บไซต์ FOOTER
+   ===================================== */
+
 footer {
     background: #163b65;
     color: white;
@@ -148,7 +315,7 @@ footer {
 }
 
 footer hr {
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255,255,255,0.3);
     margin-bottom: 15px;
 }
 
@@ -157,15 +324,19 @@ footer p {
     color: #e3f2fd;
 }
 
-/* รองรับหน้าจอโทรศัพท์ */
-@media (max-width: 600px) {
+/* =====================================
+   10. รองรับหน้าจอโทรศัพท์
+   ===================================== */
+
+@media (max-width: 768px) {
+
     header h1 {
-        font-size: 27px;
+        font-size: 26px;
     }
 
     nav a {
-        padding: 8px 12px;
-        font-size: 14px;
+        padding: 8px 10px;
+        font-size: 13px;
     }
 
     main {
@@ -177,7 +348,19 @@ footer p {
         font-size: 23px;
     }
 
-    ul {
+    main table {
+        min-width: 750px;
+    }
+
+    main:has(table) {
+        overflow-x: auto;
+    }
+
+    main ul {
         grid-template-columns: 1fr;
+    }
+
+    main form button {
+        padding: 11px 18px;
     }
 }
