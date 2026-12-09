@@ -1,220 +1,183 @@
 
-/* =====================================
-   11. หน้าติดต่อเรา CONTACT.PHP
-   ===================================== */
+/* กำหนดรูปแบบพื้นฐานของเว็บไซต์ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-/* ใช้ฟอนต์ Prompt */
 body {
-    font-family: 'Prompt', sans-serif;
+    font-family: "Tahoma", sans-serif;
+    background: #f1f6fc;
+    color: #333;
+    line-height: 1.7;
 }
 
-/* แถบเมนู */
-.navbar {
+/* ส่วนหัวเว็บไซต์ */
+header {
     background: linear-gradient(135deg, #1565c0, #42a5f5);
-    padding: 18px 30px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
 }
 
-.navbar a {
+header h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+header p {
+    font-size: 16px;
+    margin-bottom: 25px;
+    color: #e3f2fd;
+}
+
+/* เมนูนำทาง */
+nav {
+    margin-top: 15px;
+}
+
+nav a {
     display: inline-block;
     color: white;
     text-decoration: none;
-    padding: 10px 22px;
-    margin: 3px;
+    padding: 10px 20px;
+    margin: 5px;
     border-radius: 25px;
-    font-weight: 500;
     transition: 0.3s;
+    font-weight: bold;
 }
 
-.navbar a:hover {
+nav a:hover {
     background: white;
     color: #1565c0;
     transform: translateY(-3px);
 }
 
-/* ส่วนหัวหน้าติดต่อ */
-.header {
-    background: linear-gradient(135deg, #1565c0, #64b5f6);
-    color: white;
-    text-align: center;
-    padding: 45px 20px;
+/* เส้นคั่น */
+hr {
+    border: none;
+    height: 1px;
+    background: #d6e4f0;
 }
 
-.header h1 {
-    font-size: 34px;
-    margin-bottom: 10px;
-}
-
-.header p {
-    color: #e3f2fd;
-    font-size: 16px;
-}
-
-/* พื้นที่เนื้อหาติดต่อ */
-.container {
-    max-width: 1100px;
-    margin: 45px auto;
-    padding: 0 20px;
-    display: grid;
-    grid-template-columns: 1fr 1.3fr;
-    gap: 25px;
-    align-items: stretch;
-}
-
-/* การ์ดข้อมูลติดต่อ */
-.contact-info,
-.contact-form {
+/* เนื้อหาหลัก */
+main {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 35px;
     background: white;
-    padding: 30px;
-    border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
-    border: 1px solid #e3edf7;
-    transition: 0.3s;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
 }
 
-.contact-info:hover,
-.contact-form:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(21,101,192,0.12);
-}
-
-/* หัวข้อในการ์ด */
-.contact-info h2,
-.contact-form h2 {
+main h2 {
     color: #1565c0;
-    font-size: 23px;
-    margin-bottom: 25px;
-    padding-bottom: 12px;
-    border-bottom: 3px solid #e3f2fd;
+    font-size: 28px;
+    margin-bottom: 15px;
 }
 
-/* รายการข้อมูลติดต่อ */
-.info-item {
+main p {
+    font-size: 16px;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+main h3 {
+    color: #1976d2;
+    font-size: 22px;
+    margin: 25px 0 15px;
+    border-left: 5px solid #42a5f5;
+    padding-left: 12px;
+}
+
+/* รายการสินค้า */
+ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+ul li {
     background: #f5f9ff;
-    padding: 15px 18px;
-    margin-bottom: 15px;
+    padding: 25px;
     border-radius: 12px;
-    border-left: 4px solid #42a5f5;
+    border: 1px solid #dce9f7;
     transition: 0.3s;
 }
 
-.info-item:hover {
-    background: #e3f2fd;
-    transform: translateX(5px);
+ul li:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(21, 101, 192, 0.12);
+    border-color: #64b5f6;
 }
 
-.info-item strong {
+ul li strong {
     display: block;
     color: #1565c0;
-    font-size: 16px;
-    margin-bottom: 5px;
+    font-size: 18px;
+    margin-bottom: 8px;
 }
 
-.info-item p {
-    color: #555;
-    font-size: 15px;
-    margin: 0;
-}
-
-/* ช่องกรอกข้อมูลติดต่อ */
-.contact-form form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 14px 16px;
-    border: 1px solid #cbdbea;
-    border-radius: 10px;
-    background: #f8fbff;
-    font-family: 'Prompt', sans-serif;
-    font-size: 14px;
-    outline: none;
-    transition: 0.3s;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-    border-color: #2196f3;
-    background: white;
-    box-shadow: 0 0 8px rgba(33,150,243,0.2);
-}
-
-/* กล่องข้อความ */
-.contact-form textarea {
-    min-height: 140px;
-    resize: vertical;
-}
-
-/* ปุ่มส่งข้อความ */
-.contact-form .btn {
-    background: linear-gradient(135deg, #1976d2, #42a5f5);
+/* ลิงก์รายละเอียดสินค้า */
+ul li a {
+    display: inline-block;
+    margin-top: 12px;
     color: white;
-    border: none;
-    padding: 13px 20px;
-    border-radius: 25px;
-    font-family: 'Prompt', sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
+    background: #1976d2;
+    text-decoration: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 14px;
     transition: 0.3s;
 }
 
-.contact-form .btn:hover {
+ul li a:hover {
     background: #0d47a1;
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(21,101,192,0.2);
 }
 
 /* ส่วนท้ายเว็บไซต์ */
-.footer {
+footer {
     background: #163b65;
     color: white;
     text-align: center;
-    padding: 22px;
+    padding: 20px;
     margin-top: 40px;
 }
 
-.footer p {
-    color: #e3f2fd;
-    font-size: 14px;
-    margin: 0;
+footer hr {
+    background: rgba(255, 255, 255, 0.3);
+    margin-bottom: 15px;
 }
 
-/* รองรับโทรศัพท์และแท็บเล็ต */
-@media (max-width: 768px) {
+footer p {
+    font-size: 14px;
+    color: #e3f2fd;
+}
 
-    .navbar {
-        padding: 12px 8px;
-    }
-
-    .navbar a {
-        padding: 8px 12px;
-        font-size: 13px;
-    }
-
-    .header {
-        padding: 35px 15px;
-    }
-
-    .header h1 {
+/* รองรับหน้าจอโทรศัพท์ */
+@media (max-width: 600px) {
+    header h1 {
         font-size: 27px;
     }
 
-    .container {
-        grid-template-columns: 1fr;
-        margin: 25px auto;
-        gap: 20px;
+    nav a {
+        padding: 8px 12px;
+        font-size: 14px;
     }
 
-    .contact-info,
-    .contact-form {
-        padding: 22px;
+    main {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+
+    main h2 {
+        font-size: 23px;
+    }
+
+    ul {
+        grid-template-columns: 1fr;
     }
 }

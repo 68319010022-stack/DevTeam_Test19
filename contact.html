@@ -1,19 +1,235 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <link rel="stylesheet" href="style19.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ติดต่อเรา</title>
+
+    <title>ติดต่อเรา - IT Simple Shop</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+    <style>
+        /* ตั้งค่าพื้นฐาน */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: #f1f6fc;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* เมนูนำทาง */
+        .navbar {
+            background: linear-gradient(135deg, #1565c0, #42a5f5);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .navbar a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 4px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: white;
+            color: #1565c0;
+            transform: translateY(-3px);
+        }
+
+        /* ส่วนหัว */
+        .header {
+            background: linear-gradient(135deg, #1565c0, #42a5f5);
+            color: white;
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .header h1 {
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #e3f2fd;
+            font-size: 16px;
+        }
+
+        /* พื้นที่เนื้อหา */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 25px;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 25px;
+        }
+
+        /* กล่องข้อมูลและแบบฟอร์ม */
+        .contact-info,
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #dce9f7;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .contact-info:hover,
+        .contact-form:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(21,101,192,0.12);
+        }
+
+        /* หัวข้อ */
+        .contact-info h2,
+        .contact-form h2 {
+            color: #1565c0;
+            font-size: 23px;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #e3f2fd;
+        }
+
+        /* ข้อมูลติดต่อ */
+        .info-item {
+            background: #f5f9ff;
+            padding: 17px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 1px solid #e0eaf5;
+            border-left: 4px solid #42a5f5;
+            transition: 0.3s;
+        }
+
+        .info-item:hover {
+            background: #e3f2fd;
+            transform: translateY(-3px);
+        }
+
+        .info-item strong {
+            display: block;
+            color: #1565c0;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            color: #555;
+            font-size: 15px;
+        }
+
+        /* แบบฟอร์ม */
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #cbdbea;
+            border-radius: 10px;
+            background: #f8fbff;
+            font-family: 'Prompt', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: #2196f3;
+            background: white;
+            box-shadow: 0 0 8px rgba(33,150,243,0.2);
+        }
+
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* ปุ่มส่งข้อความ */
+        .contact-form .btn {
+            background: linear-gradient(135deg, #1976d2, #42a5f5);
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 25px;
+            font-family: 'Prompt', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-form .btn:hover {
+            background: #0d47a1;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(21,101,192,0.2);
+        }
+
+        /* ส่วนท้าย */
+        .footer {
+            background: #163b65;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        .footer p {
+            color: #e3f2fd;
+            font-size: 14px;
+        }
+
+        /* รองรับโทรศัพท์ */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 5px;
+            }
+
+            .navbar a {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                margin: 25px auto;
+                padding: 0 15px;
+            }
+
+            .contact-info,
+            .contact-form {
+                padding: 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <nav class="navbar">
-
         <div>
             <a href="index.php">หน้าแรก</a>
             <a href="product.php">สินค้า</a>
@@ -60,6 +276,7 @@
             <h2>ส่งข้อความถึงเรา</h2>
 
             <form action="" method="POST">
+
                 <input type="text" name="name"
                     placeholder="ชื่อ-นามสกุล" required>
 
@@ -76,13 +293,14 @@
                 <button type="submit" name="send" class="btn">
                     ส่งข้อความ
                 </button>
+
             </form>
         </div>
 
     </div>
 
     <footer class="footer">
-        <p>© 2026 </p>
+        <p>© 2026 IT Simple Shop</p>
     </footer>
 
 </body>

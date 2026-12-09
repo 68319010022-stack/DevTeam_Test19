@@ -1,54 +1,99 @@
-ไฟล์ register.html
 
 <!DOCTYPE html>
 <html lang="th">
 <head>
-     <link rel="stylesheet" href="style19.css">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>สมัครสมาชิก - ร้านขายอุปกรณ์ไอทีอย่างง่าย</title>
+
+    <!-- เชื่อมต่อไฟล์ CSS -->
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header>
         <h1>ร้าน IT Simple Shop</h1>
+        <p>แหล่งรวมอุปกรณ์ไอทีราคาประหยัด สำหรับการเรียนรู้</p>
+
         <nav>
             <a href="index.html">หน้าแรก</a> |
             <a href="products.html">สินค้าทั้งหมด</a> |
-            <a href="register.html">สมัครสมาชิก</a>
-            <a href="contact.html">ติดต่อเรา</a> |
+            <a href="register.html">สมัครสมาชิก</a> |
+            <a href="contact.html">ติดต่อเรา</a>
         </nav>
+
         <hr>
     </header>
 
     <main>
         <h2>สมัครสมาชิกใหม่</h2>
+
         <p>กรุณากรอกข้อมูลด้านล่างเพื่อสร้างบัญชีผู้ใช้งาน</p>
 
         <form action="#" method="post">
+
             <p>
-                <label for="username">Username (เบอร์โทรศัพท์):</label><br>
-                <input type="tel" id="username" name="username" placeholder="เช่น 0812345678" pattern="[0-9]{10}" maxlength="10" required>
+                <label for="username">
+                    Username (เบอร์โทรศัพท์):
+                </label>
+
+                <input
+                    type="tel"
+                    id="username"
+                    name="username"
+                    placeholder="เช่น 0812345678"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required>
             </p>
 
             <p>
-                <label for="password">Password:</label><br>
-                <input type="password" id="password" name="password" minlength="6" required>
+                <label for="password">
+                    Password:
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="กรอกรหัสผ่านอย่างน้อย 6 ตัว"
+                    minlength="6"
+                    required>
             </p>
 
             <p>
-                <label for="fullname">ชื่อ-สกุล:</label><br>
-                <input type="text" id="fullname" name="fullname" required>
+                <label for="fullname">
+                    ชื่อ-สกุล:
+                </label>
+
+                <input
+                    type="text"
+                    id="fullname"
+                    name="fullname"
+                    placeholder="กรอกชื่อและนามสกุล"
+                    required>
             </p>
 
             <p>
-                <label for="address">ที่อยู่:</label><br>
-                <textarea id="address" name="address" rows="4" cols="40" required></textarea>
+                <label for="address">
+                    ที่อยู่:
+                </label>
+
+                <textarea
+                    id="address"
+                    name="address"
+                    rows="4"
+                    placeholder="กรอกที่อยู่ของคุณ"
+                    required></textarea>
             </p>
 
             <p>
                 <button type="submit">สมัครสมาชิก</button>
                 <button type="reset">ล้างข้อมูล</button>
             </p>
+
         </form>
     </main>
 
